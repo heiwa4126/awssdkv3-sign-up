@@ -25,9 +25,9 @@ async function main() {
 			UserAttributes: [
 				{ Name: "email", Value: username },
 				{ Name: "given_name", Value: "g" },
-				{ Name: "family_name", Value: "f" },
+				{ Name: "family_name", Value: "f" }
 			],
-			Username: username,
+			Username: username
 		});
 		console.log(signUpData);
 
@@ -35,17 +35,17 @@ async function main() {
 			UserAttributes: [
 				{
 					Name: "email_verified",
-					Value: "true",
-				},
+					Value: "true"
+				}
 			],
 			UserPoolId: userPoolId,
-			Username: username,
+			Username: username
 		});
 		console.log(updateData);
 
 		const confirmData = await cognitoIdp.adminConfirmSignUp({
 			UserPoolId: userPoolId,
-			Username: username,
+			Username: username
 		});
 		console.log(confirmData);
 	} catch (e) {

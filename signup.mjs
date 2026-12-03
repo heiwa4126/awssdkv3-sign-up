@@ -9,7 +9,7 @@ import {
 	AdminConfirmSignUpCommand,
 	AdminUpdateUserAttributesCommand,
 	CognitoIdentityProviderClient,
-	SignUpCommand,
+	SignUpCommand
 } from "@aws-sdk/client-cognito-identity-provider";
 
 import { config } from "dotenv";
@@ -33,10 +33,10 @@ async function main() {
 				UserAttributes: [
 					{ Name: "email", Value: username },
 					{ Name: "given_name", Value: "g" },
-					{ Name: "family_name", Value: "f" },
+					{ Name: "family_name", Value: "f" }
 				],
-				Username: username,
-			}),
+				Username: username
+			})
 		);
 		console.log(signupData);
 
@@ -45,20 +45,20 @@ async function main() {
 				UserAttributes: [
 					{
 						Name: "email_verified",
-						Value: "true",
-					},
+						Value: "true"
+					}
 				],
 				UserPoolId: userPoolId,
-				Username: username,
-			}),
+				Username: username
+			})
 		);
 		console.log(updateData);
 
 		const confirmData = await cognitoIdp.send(
 			new AdminConfirmSignUpCommand({
 				UserPoolId: userPoolId,
-				Username: username,
-			}),
+				Username: username
+			})
 		);
 		console.log(confirmData);
 	} catch (e) {

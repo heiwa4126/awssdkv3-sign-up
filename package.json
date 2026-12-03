@@ -11,7 +11,8 @@
 		"format": "oxfmt",
 		"lint": "oxlint",
 		"check": "oxfmt && oxlint --fix",
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@aws-sdk/client-cognito-identity-provider": "^3.1176.0",
